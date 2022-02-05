@@ -1,1 +1,0 @@
-* Table des acronymes
