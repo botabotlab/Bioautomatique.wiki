@@ -10,15 +10,15 @@
 
 ## C'est quoi un Single Board Computer ?
 
-[Vidéo de référence](https://youtu.be/Jz3qIB62Gg4)
+[Vidéo de référence](https://youtu.be/Jz3qIB62Gg4?t=12)
 
 ## Installation de Linux
 
 [Vidéo de référence](https://youtu.be/AMS-hH0KoLg)
 
 Téléchargement de l'OS
-- [Raspberry Pi](https://www.raspberrypi.com/software/operating-systems/)
-- [Autres SBC](https://www.armbian.com/download/)
+- [Raspberry Pi (Raspi OS)](https://www.raspberrypi.com/software/operating-systems/)
+- [Autres SBC (Armbian)](https://www.armbian.com/download/)
 
 Préparation de la carte SD
  - [RaspberryPi imager ](https://www.raspberrypi.com/software/)
@@ -28,9 +28,17 @@ Préparation de la carte SD
 
 [Vidéo de référence](https://youtu.be/mAkHGxhrVCg)
 
+[Documentation Raspberry Pi](https://www.raspberrypi.com/documentation)
+
+[Documentation Armbian](https://docs.armbian.com)
+
 # Node-RED
 
-## Installation
+[Documentation de Node-RED](https://nodered.org/docs)
+
+## Installation sur linux (recommandé)
+
+[Guide officiel](https://nodered.org/docs/getting-started/local)
 
 Dependencies 
 
@@ -86,50 +94,12 @@ Si le service fonctionne correctement, il pourra être activé à l'aide de la c
 
 	$ sudo systemctl enable node-red
 
-## Mosquitto (MQTT)
+## Installation sur Windows (non recommandé)
 
-    $ sudo apt install mosquitto -y
-    $ nano /etc/mosquitto/mosquitto.conf
+[Guide officiel](https://nodered.org/docs/getting-started/windows)
 
-    #Ajouter à la fin du texte
-    allow_anonymous true  
-	bind_address 0.0.0.0
+## Installation sur linux (pour gagner du temps)
 
-### Base de données 
+[Guide officiel](https://nodered.org/docs/getting-started/raspberrypi)
 
-Installation de InlfuxDB
-
-	$ sudo apt install influxdb -y
-	$ sudo apt install influxdb-client
-	$ sudo nano /etc/influxdb/influxdb.conf
-	# Décommenter dans [http] :
-	enabled = true
-	bind-adress = ":8086"
-
-Setup de influx DB
-
-    $ influx
-	CREATE USER "user" WITH PASSWORD 'password' WITH ALL PRIVILEGES
-	show users
-	
-	CREATE DATABASE NOMDB
-	show databases
-	 
-### Présentation des données 
-
-Installation de grafana 
-
-	$ wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
-	$ sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
-	$ sudo apt update
-	$ sudo apt install grafana -y 
-	$ sudo systemctl start grafana-server
-
-Setup de grafana
-
-	 >Config > Data source (ou Add data source menu d'origine)
-	 Name : NOM de la BD
-	 > Cocher Basic Auth
-	> Remplir Basic Auth Details
-	> Remplir InfluxDB Details avec NOM de la BD et user login
-	Save and TEST
+Il n'est PAS recommandé d'utiliser le script d'installation ! Bien qu'il permette d'automatiquement installer et lancer Node-RED au démarrage, ce dernier peut provoquer des conflits avec les autres logiciels basé sur NodeJS. Le script va en effet commencer par désinstaller Node-RED, NodeJS etc... pour ensuite les réinstaller. La version réinstallée risque de ne pas être compatible avec la version minimale requise par les autres applications. 
