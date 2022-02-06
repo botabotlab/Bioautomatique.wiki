@@ -55,7 +55,7 @@ Il sera alors possible de lancer manuellement Node-RED en tapant la commande `no
 
 ## Lancement automatique au démarrage
 
-Pour mettre en place un serveur d'automatisation autonome, il serai souhaitable que Node-RED se lance automatiquement au démarrage du SBC. Nous allons ainsi créer un service réalisant cette tâche. Pour ce faire nous allons avoir besoin de **nano** (ou n'importe quel autre éditeur de texte).
+Pour mettre en place un serveur d'automatisation autonome, il serait souhaitable que Node-RED se lance automatiquement au démarrage du SBC. Nous allons ainsi créer un service réalisant cette tâche. Pour ce faire nous allons avoir besoin de **nano** (ou n'importe quel autre éditeur de texte).
 
     $ sudo apt install nano -y
 
@@ -102,4 +102,123 @@ Si le service fonctionne correctement, il pourra être activé à l'aide de la c
 
 [Guide officiel](https://nodered.org/docs/getting-started/raspberrypi)
 
-Il n'est PAS recommandé d'utiliser le script d'installation ! Bien qu'il permette d'automatiquement installer et lancer Node-RED au démarrage, ce dernier peut provoquer des conflits avec les autres logiciels basé sur NodeJS. Le script va en effet commencer par désinstaller Node-RED, NodeJS etc... pour ensuite les réinstaller. La version réinstallée risque de ne pas être compatible avec la version minimale requise par les autres applications. 
+Il n'est PAS recommandé d'utiliser le script d'installation ! Bien qu'il permette d'automatiquement installer et lancer Node-RED au démarrage, ce dernier peut provoquer des conflits avec les autres logiciels basés sur NodeJS. Le script va en effet commencer par désinstaller Node-RED, NodeJS etc... pour ensuite les réinstaller. La version réinstallée risque de ne pas être compatible avec la version minimale requise par les autres applications. 
+
+## Configuration de Node-RED
+
+Node-RED peut directement être utilisé après avoir été installé avec la commande `npm install -g --unsafe-perm node-red`. Il est cependant préférable d'ajuster certains paramètres avant de l'employer pour le sécuriser et définir différentes préférences utilisateur. Il existe deux moyens de changers les paramètres de Node-RED. La méthode automatique est simple d'utilisation et rapide, mais elle n'est adaptée que lors d'une nouvelle installation de Node-RED. Si l'on souhaite modifier la configuration d'un serveur déjà en fonctionnement ou rajouter de nouvelles fonctionnalités après une mise à jour, il sera préférable de manuellement modifier le fichier **settings.js** à l'aide d'un éditeur de texte.
+
+### Méthode automatique
+
+Lancer l'utilitaire de configuration à l'aide de la commande suivante : 
+
+    $ node-red admin init
+
+L'utilitaire va ensuite nous guider dans le processus de configuration : 
+
+- Settings file : · /root/.node-red/settings.js
+- Overwrite : **YES**
+- User security : **YES**
+- Username : *nom d'utilisateur*
+- Password : *mot de passe*
+- User permissions : full access
+- Another user : **NO**
+- Project feature : **NO**
+- Flow file name : flow.json
+- Passphrase : *un autre mot de passe* **DIFFERENT** du mot de passe utilisateur ! La passphrase sera écrite en clair dans le fichier de settings tandis que le mot de passe utilisateur sera stocké sous forme de hash. Cela poserait donc un risque de sécurité d'utiliser le même mot de passe.
+- Theme : default
+- Text editor : monaco
+- Load external modules : **YES**
+
+### Méthode manuelle
+
+[Guide officiel](https://nodered.org/docs/user-guide/runtime/configuration)
+
+La méthode manuelle consiste à éditer le fichier settings.js pour décommenter les paramètres à activer ou pour modifier leurs valeurs. Le rôle des différents paramètres est décrit dans le fichier de configuration ainsi que dans la documentation officielle. Pour activer un paramètre les caractères `//` doivent être retirés. 
+
+
+#### Exemple pour sécuriser Node-RED
+
+Avant d'éditer le fichier de configuration nous allons hasher notre mot de passe administrateur avec la commande : 
+
+    $ node-red admin hash-pw
+
+Une fois le mot de passe entré, la commande devrait renvoyer une chaine de caractère similaire à celle-ci : `$2b$08$emSBNstpUiTpepvsVWT62O4/0pfLB247Gat59PwOXxqw203i2vz6y`.
+
+*Rem : ce hash est donné à titre indicatif, il est important de bien copier le hash qui sera renvoyé dans VOTRE terminal*
+
+Le fichier de configuration peut ensuite être édité à l'aide de la commande suivante : 
+
+    $ sudo nano ~/.node-red/settings.js
+
+Descendre dans le document jusqu'au lignes 
+
+    /*******************************************************************************                                                                              
+     * Security                                                                                                                                                   
+     *  - adminAuth                                                                                                                                               
+     *  - https                                                                                                                                                   
+     *  - httpsRefreshInterval                                                                                                                                    
+     *  - requireHttps                                                                                                                                            
+     *  - httpNodeAuth                                                                                                                                            
+     *  - httpStaticAuth                                                                                                                                          
+     ******************************************************************************/                                                                              
+                                                                                                                                                              
+        /** To password protect the Node-RED editor and admin API, the following                                                                                  
+         * property can be used. See http://nodered.org/docs/security.html for details.                                                                           
+         */                                                                                                                                                       
+                                                                                                                                                              
+       // adminAuth: {                                                                                                                                            
+       //     "type": "credentials",                                                                                                                              
+       //     "users": [                                                                                                                                          
+       //         {                                                                                                                                               
+       //             "username": "admin", 
+       //             "password": "$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN.",                                                                 
+       //             "permissions": "*"                                                                                                                          
+       //         }                                                                                                                                               
+       //     ]                                                                                                                                                   
+       // },                                                                                                                                                      
+                                                                                                                       
+Vous retrouverez également un peu plus bas les lignes 
+
+      //httpNodeAuth: {user:"user",pass:"$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN."},                                                        
+      //httpStaticAuth: {user:"user",pass:"$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN."},   
+
+Décommentez les lignes relatives à **l'admin auth**, **httpNodeAuth** et **httpStaticAuth**. 
+
+Remplacez le **username** et **user** par un nom d'utilisateur de votre choix.
+
+Remplacez le **password** par le hash de votre mot de passe précédemment généré.
+
+Le fichier de configuration devrait ressembler à ceci : 
+
+    ...
+    adminAuth: {
+        "type": "credentials",
+        "users": [
+            {
+                "username": "VOTRE USERNAME",
+                "password": "$2b$08$emSBNstpUiTpepvsVWT62O4/0pfLB247Gat59PwOXxqw203i2vz6y",
+                "permissions": "*"
+            }
+        ]
+    },
+    ...
+    httpNodeAuth: {user:"VOTRE USERNAME",pass:"$2b$08$emSBNstpUiTpepvsVWT62O4/0pfLB247Gat59PwOXxqw203i2vz6y"},
+    httpStaticAuth: {user:"VOTRE USERNAME",pass:"$2b$08$emSBNstpUiTpepvsVWT62O4/0pfLB247Gat59PwOXxqw203i2vz6y"},
+    ...
+
+Fermer l'éditeur 
+
+    CTRL + O
+    CTRL + X
+
+Relancer Node-RED 
+
+    sudo systemctl restart node-red
+
+# Devoir
+
+* Installer Linux sur un Single Board Computer 
+* Installer Node-RED et faire en sorte qu'il se lance automatiquement au démarrage
+* Sécuriser Node-RED avec les logins *user : botabot* et *password : botabotpass*
+* Bonus : appliquer le thème **midnight-red** pour avoir un environnement sombre.
