@@ -151,7 +151,7 @@ Le fichier de configuration peut ensuite être édité à l'aide de la commande 
 
     $ sudo nano ~/.node-red/settings.js
 
-Descendre dans le document jusqu'au lignes 
+Descendre dans le document jusqu'aux lignes 
 
     /*******************************************************************************                                                                              
      * Security                                                                                                                                                   
