@@ -108,6 +108,7 @@ Il n'est PAS recommandé d'utiliser le script d'installation ! Bien qu'il permet
 
 Il est possible d'avoir accès à un émulateur de terminal sur Android en utilisant l'application [termux](https://termux.com/). Les fonctionnalités ne seront pas aussi avancées que sur un ordinateur ou un SBC mais il est tout de même possible d'utiliser de nombreux logiciels linux sur votre téléphone. Il est en outre possible de "contrôler" votre téléphone depuis le terminal pour allumer la lampe de poche, utiliser l'appareil photo, récupérer votre position GPS, lire/envoyer des SMS, ... Vous aurez pour ce faire besoin du plugin [termux-api](https://wiki.termux.com/wiki/Termux:API)
 Cela est très pratique pour réaliser des tests rapides/débug sur le terrain lorsque l'on n'a pas accès à un "vrai" ordinateur ou simplement fabriquer un serveur d'automatisation compact, puissant, mais surtout portable.
+
 Vous trouverez plus d'infos sur l'installation et l'utilisation de termux dans [cette vidéo](https://youtu.be/09DnVg2HtNI)
 
 ## Configuration de Node-RED
