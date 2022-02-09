@@ -104,6 +104,12 @@ Si le service fonctionne correctement, il pourra être activé à l'aide de la c
 
 Il n'est PAS recommandé d'utiliser le script d'installation ! Bien qu'il permette d'automatiquement installer et lancer Node-RED au démarrage, ce dernier peut provoquer des conflits avec les autres logiciels basés sur NodeJS. Le script va en effet commencer par désinstaller Node-RED, NodeJS etc... pour ensuite les réinstaller. La version réinstallée risque de ne pas être compatible avec la version minimale requise par les autres applications. 
 
+## Et Android ? 
+
+Il est possible d'avoir accès à un émulateur de terminal sur Android en utilisant l'application [termux](https://termux.com/). Les fonctionnalités ne seront pas aussi avancées que sur un ordinateur ou un SBC mais il est tout de même possible d'utiliser de nombreux logiciels linux sur votre téléphone. Il est en outre possible de "contrôler" votre téléphone depuis le terminal pour allumer la lampe de poche, utiliser l'appareil photo, récupérer votre position GPS, lire/envoyer des SMS, ... Vous aurez pour ce faire besoin du plugin [termux-api](https://wiki.termux.com/wiki/Termux:API)
+Cela est très pratique pour réaliser des tests rapides/débug sur le terrain lorsque l'on n'a pas accès à un "vrai" ordinateur ou simplement fabriquer un serveur d'automatisation compact, puissant, mais surtout portable.
+Vous trouverez plus d'infos sur l'installation et l'utilisation de termux dans [cette vidéo](https://youtu.be/09DnVg2HtNI)
+
 ## Configuration de Node-RED
 
 Node-RED peut directement être utilisé après avoir été installé avec la commande `npm install -g --unsafe-perm node-red`. Il est cependant préférable d'ajuster certains paramètres avant de l'employer pour le sécuriser et définir différentes préférences utilisateur. Il existe deux moyens de changers les paramètres de Node-RED. La méthode automatique est simple d'utilisation et rapide, mais elle n'est adaptée que lors d'une nouvelle installation de Node-RED. Si l'on souhaite modifier la configuration d'un serveur déjà en fonctionnement ou rajouter de nouvelles fonctionnalités après une mise à jour, il sera préférable de manuellement modifier le fichier **settings.js** à l'aide d'un éditeur de texte.
@@ -219,6 +225,8 @@ Relancer Node-RED
 # Devoir
 
 * Installer Linux sur un Single Board Computer 
+* *Bonus : accéder au serveur en SSH *
 * Installer Node-RED et faire en sorte qu'il se lance automatiquement au démarrage
-* Sécuriser Node-RED avec les logins *user : botabot* et *password : botabotpass*
-* Bonus : appliquer le thème **midnight-red** pour avoir un environnement sombre.
+* Sécuriser Node-RED avec le login *user : botabot* et *password : botabotpass*
+* *Bonus : appliquer le thème **midnight-red** pour avoir un environnement sombre.*
+* *Super Bonus : installer termux et Node-RED sur votre téléphone *
