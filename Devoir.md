@@ -120,3 +120,5 @@ Créer un fichier log.txt enregistrant les valeurs (en séparant les mesures par
 ### Exercice 12
 
 A partir du flow de l'exercice 2, créer deux **jauges** représentant la température des deux pièces ainsi **qu'un** graphique représentant l'humidité des deux pièces.
+
+### Exercice 13 
