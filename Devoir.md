@@ -48,6 +48,8 @@ Créer des flows démontrant le fonctionnement des nodes :
 * **sort**
 * **batch**
 
+# 2. Programmation en JS
+
 ## Function
 
 ### Exercice 5 
@@ -62,6 +64,59 @@ Reproduire le fonctionnement de l'Ex. 4 en utilisant **UNIQUEMENT** une node *fu
 
 A partir du flow suivant : 
 
+<img src="https://github.com/botabotlab/Bioautomatique/blob/main/devoirs/img/D1E7.png" width="35%">
+
     [{"id":"1f542892fd4dd08b","type":"group","z":"82ceb1e5a5058e2e","name":"Ex 7","style":{"stroke":"#000000","fill":"#7fb7df","fill-opacity":"0.47","label":true,"color":"#000000"},"nodes":["e621f76fd2dbed02","7129b57562dc7a6b","2a94e088903a1207","c0ae42b23a9aa64b"],"env":[],"x":84,"y":1741.5,"w":762,"h":97},{"id":"e621f76fd2dbed02","type":"inject","z":"82ceb1e5a5058e2e","g":"1f542892fd4dd08b","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"","payloadType":"date","x":190,"y":1790,"wires":[["7129b57562dc7a6b"]]},{"id":"7129b57562dc7a6b","type":"exec","z":"82ceb1e5a5058e2e","g":"1f542892fd4dd08b","command":"ping -c 1 google.com","addpay":"","append":"","useSpawn":"false","timer":"","winHide":false,"oldrc":false,"name":"","x":380,"y":1790,"wires":[["2a94e088903a1207"],[],[]]},{"id":"2a94e088903a1207","type":"function","z":"82ceb1e5a5058e2e","g":"1f542892fd4dd08b","name":"Extract Ping","func":"\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":570,"y":1790,"wires":[["c0ae42b23a9aa64b"]]},{"id":"c0ae42b23a9aa64b","type":"debug","z":"82ceb1e5a5058e2e","g":"1f542892fd4dd08b","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","statusVal":"","statusType":"auto","x":730,"y":1790,"wires":[]}]
 
-Ecrire une fonction permetant d'extraire le ping 
+Ecrire une fonction permetant d'extraire le ping du serveur de Google. En d'autres termes la node si la node *exec* produit l'output suivant 
+
+<img src="https://github.com/botabotlab/Bioautomatique/blob/main/devoirs/img/D1E7A.png" width="20%">
+
+votre node function devrait output ceci 
+
+<img src="https://github.com/botabotlab/Bioautomatique/blob/main/devoirs/img/D1E7B.png" width="10%">
+
+Un exemple de solution consisterait à *split* votre input de telle sorte que vous puissiez récupérer **time=10.7** pour ensuite récupérer **10.7** et rajouter **ms** dans le cas où il aurait été éliminé dans le processus de sélection. 
+
+### Exercice 8
+
+Créer une node function capable de transformer un timestamp (Unix Epoch) en une date (day/month/year). Exemple : si l'input est 1645812967880 l'output devrait être 25/2/2022.
+
+
+# 3. Stockage
+
+## context variables 
+
+### Exercice 9
+
+À l'aide d'une node **function** créer un compteur qui s'incrémente de 1 à chaque fois qu'il est déclenché par une node **inject**
+
+### Exercice 10
+
+A partir du flow suivant 
+
+<img src="https://github.com/botabotlab/Bioautomatique/blob/main/devoirs/img/D1E10.png" width="35%">
+
+    [{"id":"b314db90031b4abc","type":"group","z":"82ceb1e5a5058e2e","name":"Ex 10","style":{"stroke":"#000000","fill":"#7fb7df","fill-opacity":"0.47","label":true,"color":"#000000"},"nodes":["1676095d3c2759cc","d834075f0b837a5f","71ec8510b121e34f","40ab4b8669877aab","14393dde4b67c05e","8e03a58c5b27ca26","5b8d54c7668b23b6","c68d305e772d1936","54b1ea15f5e25bc5"],"env":[],"x":64,"y":1969,"w":752,"h":212},{"id":"1676095d3c2759cc","type":"inject","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Num1","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"10","payloadType":"num","x":160,"y":2010,"wires":[["d834075f0b837a5f"]]},{"id":"d834075f0b837a5f","type":"function","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Addition 1","func":"\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":310,"y":2030,"wires":[[]]},{"id":"71ec8510b121e34f","type":"inject","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Num2","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"20","payloadType":"num","x":160,"y":2050,"wires":[["d834075f0b837a5f"]]},{"id":"40ab4b8669877aab","type":"inject","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Num1","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"30","payloadType":"num","x":160,"y":2100,"wires":[["8e03a58c5b27ca26"]]},{"id":"14393dde4b67c05e","type":"inject","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Num2","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"40","payloadType":"num","x":160,"y":2140,"wires":[["8e03a58c5b27ca26"]]},{"id":"8e03a58c5b27ca26","type":"function","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Addition 2","func":"\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":310,"y":2120,"wires":[[]]},{"id":"5b8d54c7668b23b6","type":"function","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"Multiplication","func":"\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":530,"y":2070,"wires":[["54b1ea15f5e25bc5"]]},{"id":"c68d305e772d1936","type":"inject","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"GO","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payloadType":"date","x":360,"y":2070,"wires":[["5b8d54c7668b23b6"]]},{"id":"54b1ea15f5e25bc5","type":"debug","z":"82ceb1e5a5058e2e","g":"b314db90031b4abc","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","statusVal":"","statusType":"auto","x":700,"y":2070,"wires":[]}]
+
+Programmer les nodes *Addition 1* et *Addition 2* de telle sorte qu'elles additionnent les deux chiffres qu'elle reçoivent en input. Ensuite programmer la node *Multiplication* pour qu'elle récupère et multiplie le résultat des précédentes nodes **SANS** connecter les nodes entre elles.
+
+Ex : si l'on injecte Num 1(1) = 10, Num 2(1) = 20, Num 1(2) = 30, Num 2(2) = 40, lorsque l'on clique sur *GO* la node devrai output 2100.
+
+## File storage
+
+### Exercice 11
+
+A partir du flow suivant créant des mesures artificielles 
+
+    [{"id":"33f51e8786137b03","type":"group","z":"82ceb1e5a5058e2e","name":"Ex. 11","style":{"stroke":"#000000","fill":"#7fb7df","fill-opacity":"0.49","label":true,"color":"#000000"},"nodes":["64c120178da73621"],"env":[],"x":128,"y":2293,"w":264,"h":174},{"id":"64c120178da73621","type":"group","z":"82ceb1e5a5058e2e","g":"33f51e8786137b03","name":"Do not change !","style":{"stroke":"#000000","fill":"#ff7f7f","fill-opacity":"0.49","label":true,"color":"#000000"},"nodes":["07dbe3442d82adf6","8dfee2b35db43299"],"env":[],"x":154,"y":2319,"w":212,"h":122},{"id":"07dbe3442d82adf6","type":"function","z":"82ceb1e5a5058e2e","g":"64c120178da73621","name":"Random Val","func":"function randomIntFromInterval(min, max) {\n  return Math.floor(Math.random() * (max - min + 1) + min)\n}\n\nconst output = randomIntFromInterval(0, 1023);\n\nreturn {payload : output};","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":270,"y":2400,"wires":[[]]},{"id":"8dfee2b35db43299","type":"inject","z":"82ceb1e5a5058e2e","g":"64c120178da73621","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"","payloadType":"date","x":260,"y":2360,"wires":[["07dbe3442d82adf6"]]}]
+
+Créer un fichier log.txt enregistrant les valeurs (en séparant les mesures par un retour à là ligne Unix '\n'). Injecter 10 fausses mesures. Lire ensuire ce fichier et à l'aide d'une node **function** récupérer la 5ème mesure.
+
+# 4. External nodes
+
+## Dashboard 
+
+### Exercice 12
+
+A partir du flow de l'exercice 2, créer deux **jauges** représentant la température des deux pièces ainsi **qu'un** graphire représentant l'humidité des deux pièces.
