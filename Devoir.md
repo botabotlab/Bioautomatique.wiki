@@ -54,11 +54,11 @@ Créer des flows démontrant le fonctionnement des nodes :
 
 ### Exercice 5 
 
-Reproduire le fonctionnement de l'Ex. 3 en utilisant **UNIQUEMENT** une node *function*
+Reproduire le fonctionnement de l'Ex. 2 en utilisant **UNIQUEMENT** une node *function*
 
 ### Exercice 6
 
-Reproduire le fonctionnement de l'Ex. 4 en utilisant **UNIQUEMENT** une node *function*
+Reproduire le fonctionnement de l'Ex. 3 en utilisant **UNIQUEMENT** une node *function*
 
 ### Exercice 7
 
