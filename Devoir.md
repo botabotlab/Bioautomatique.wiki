@@ -122,3 +122,24 @@ Créer un fichier log.txt enregistrant les valeurs (en séparant les mesures par
 A partir du flow de l'exercice 2, créer deux **jauges** représentant la température des deux pièces ainsi **qu'un** graphique représentant l'humidité des deux pièces.
 
 ### Exercice 13 
+
+Le pack de node `node-red-contrib-image-tools` est très pratique lorsque l'on est amené à manipuler des images. Ce dernier permet d'afficher, modifier et même d'analyser différents formats d'images.
+
+<img src="https://github.com/botabotlab/Bioautomatique/blob/main/devoirs/img/D1E13.png" width="35%">
+
+Installer la palette et essayer d'importer leur exemple **Decode barcodes** (le flow démo existe mais vous allez devoir le trouver par vous même). Importer le flow suivant et trouver le moyen d'enregrister l'image en noir et blanc, l'image devra porter le nom *logo.jpeg*
+
+    [{"id":"cc28a07175e27d4c","type":"group","z":"82ceb1e5a5058e2e","name":"Ex 13","style":{"stroke":"#000000","fill":"#7fb7df","fill-opacity":"0.47","label":true,"color":"#000000"},"nodes":["75e3547e4ebcfd49","791b82f85867bea2","af56ac22a985d2e4"],"env":[],"x":84,"y":2539,"w":482,"h":82},{"id":"75e3547e4ebcfd49","type":"inject","z":"82ceb1e5a5058e2e","g":"cc28a07175e27d4c","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"https://avatars.githubusercontent.com/u/61827555?v=4","payloadType":"str","x":180,"y":2580,"wires":[["791b82f85867bea2"]]},{"id":"791b82f85867bea2","type":"jimp-image","z":"82ceb1e5a5058e2e","g":"cc28a07175e27d4c","name":"","data":"payload","dataType":"msg","ret":"img","parameter1":"","parameter1Type":"msg","parameter2":"","parameter2Type":"msg","parameter3":"","parameter3Type":"msg","parameter4":"","parameter4Type":"msg","parameter5":"","parameter5Type":"msg","parameter6":"","parameter6Type":"msg","parameter7":"","parameter7Type":"msg","parameter8":"","parameter8Type":"msg","sendProperty":"payload","sendPropertyType":"msg","parameterCount":0,"jimpFunction":"none","selectedJimpFunction":{"name":"none","fn":"none","description":"Just loads the image.","parameters":[]},"x":320,"y":2580,"wires":[["af56ac22a985d2e4"]]},{"id":"af56ac22a985d2e4","type":"image viewer","z":"82ceb1e5a5058e2e","g":"cc28a07175e27d4c","name":"","width":160,"data":"payload","dataType":"msg","active":true,"x":470,"y":2580,"wires":[[]]}]
+
+### Exercice 14
+
+L'utilisation d'une signature à l'aide d'un HMAC (keyed-Hash Message Authentication Code) ou "hash salé" permet de rapidement et facilement s'assurer de l'intégrité et l'authenticité d'un message. Cette technique est fréquemment employée lorsque l'on interagit avec une API pour s'assurer que les données n'ont pas été altérées ou qu'elles proviennent bien d'un serveur "authentique".
+
+Considérons la chaine de carractère suivante "Ceci est un message authentique" que l'on souhaite envoyer à un autre appareil. Pour s'assurer que le message n'a pas été corrompu ou modifié, nous allons générer une signature en employant l'algorithme SHA256 ainsi que la clé privée suivante "password".
+La signature générée sera "78ba78950bea143a2b26fcebf29a26954c7e3af0b39995f16cc9e8e298bb4a22". Cette signature est unique à notre message. Il sera virtuellement impossible de générer une signature similaire. 
+
+Imaginons que notre serveur reçoive le message suivant '{data : "Exemple"}.d4ce4f3262655b634811a4d38c2e7e1c5de78e77e73eb42257ca903ab7baf13a' (le JSON avant le . correspond au message et la chaine de caractères après le le . est le HMAC-256) et que l'on connaisse la clé secrète qui a permis de générer la signature ("password"). Nous pouvons extraire le message `msg.payload.split(".")[0]` et générer une signature. Si la signature générée correspond à la signature théorique fournie avec le message alors ce dernier est authentique. Si elles ne correspondent pas, cela signifie que le message a été corrompu ou modifié. `if(hash_theo === new_has){return {payload : true}} else { return {payload : false}}` 
+
+Exercice : créer un flow Node-RED capable de déterminer si le message suivant (généré avec la clé secrète : password123) est authentique ou non 
+
+    {data : "important message", safe : true}.8f64cabe9488c7627f21a009890f30fe707af3f9010b90557a639256461f0857
