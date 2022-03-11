@@ -26,7 +26,7 @@
 
 ### Devoir
 
-[Énoncés](https://github.com/botabotlab/Bioautomatique/wiki/Devoir)
+[Énoncés](https://github.com/botabotlab/Bioautomatique/wiki/Devoir-1)
 
 #### Broker MQTT
 
