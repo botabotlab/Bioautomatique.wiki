@@ -223,11 +223,23 @@ Relancer Node-RED
 
     sudo systemctl restart node-red
 
-# Devoir
+# Mosquitto (Broker MQTT)
 
-* Installer Linux sur un Single Board Computer 
-* *Bonus : accéder au serveur en SSH *
-* Installer Node-RED et faire en sorte qu'il se lance automatiquement au démarrage
-* Sécuriser Node-RED avec le login *user : botabot* et *password : botabotpass*
-* *Bonus : appliquer le thème **midnight-red** pour avoir un environnement sombre.*
-* *Super Bonus : installer termux et Node-RED sur votre téléphone *
+Installation de mosquitto
+
+    $ sudo apt update
+    $ sudo apt upgrade -y
+    $ sudo apt install mosquitto
+
+Il est possible que par défaut mosquitto n'autorise pas les connexion autre qu'en localhost. Il sera alors nécessaire d'éditer le fichier de configuration.
+
+    $ sudo nano /etc/mosquitto/mosquitto.conf
+
+ajouter 
+
+    listener 1883 0.0.0.0
+    allow_anonymous true 
+
+redémarrer mosquitto 
+
+    sudo systemctl restart mosquitto 
