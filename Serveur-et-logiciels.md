@@ -242,4 +242,4 @@ ajouter
 
 redémarrer mosquitto 
 
-    sudo systemctl restart mosquitto 
+    $ sudo systemctl restart mosquitto 
