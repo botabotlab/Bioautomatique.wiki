@@ -7,7 +7,7 @@
  * [Twitch](https://www.twitch.tv/ioodyme)
  * [Publications](https://scholar.google.com/citations?user=kaca3hsAAAAJ&hl=en)
 
-## Contenu du cours
+## Chapitres
 
 ### Serveur et logiciels
 
