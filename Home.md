@@ -25,15 +25,15 @@ Syllabus
 Vidéos 
 
 * [C'est quoi Node-RED ? (Vidéo)](https://youtu.be/Co4JNWHJUOw)
-*[Installation](https://youtu.be/ItmC9nlGsl4)
-*[Interface](https://youtu.be/Sf1_fbwA6iQ)
-*[Topic/payload](https://youtu.be/uS048AznFag)
-*[Flow/link](https://youtu.be/RnAgtNXANHY)
-*[Delay/debug](https://youtu.be/AoJtmWg25XU)
-*[Fonctions](https://youtu.be/PvPG59Wta5E)
-*[Varriables](https://youtu.be/IN9P4IXAWEE)
-*[JSON](https://youtu.be/LWuzjwUrJF0)
-*[Dashboard](https://youtu.be/C0hCQuj1BM4)
+* [Installation](https://youtu.be/ItmC9nlGsl4)
+* [Interface](https://youtu.be/Sf1_fbwA6iQ)
+* [Topic/payload](https://youtu.be/uS048AznFag)
+* [Flow/link](https://youtu.be/RnAgtNXANHY)
+* [Delay/debug](https://youtu.be/AoJtmWg25XU)
+* [Fonctions](https://youtu.be/PvPG59Wta5E)
+* [Varriables](https://youtu.be/IN9P4IXAWEE)
+* [JSON](https://youtu.be/LWuzjwUrJF0)
+* [Dashboard](https://youtu.be/C0hCQuj1BM4)
 
 Syllabus
 * [Node-RED](https://github.com/botabotlab/Bioautomatique/wiki/Serveur-et-logiciels#node-red)
