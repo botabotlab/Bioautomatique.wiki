@@ -40,39 +40,5 @@
 
 * [Code Demo](https://github.com/botabotlab/Bioautomatique/tree/main/demo/esp)
 
+## Projet
 
-### Microcontrôleurs 
-
-#### Programmation
-
-### Capteurs et actionneurs
-
-#### Hardware
-
-#### Software
-
-#### Communication
-
-### Automatisation
-
-#### Communication
-
-#### Traitement des données
-
-#### Workflow (cheminement de l'information)
-
-### Conception 
-
-#### Impression 3D
-
-#### Modélisation 3D 
-
-#### Création et Hack  (Think out of the box ! Sky is the limit)
-
-### Bonnes pratiques
-
-#### Où se fournir 
-
-#### Où chercher des infos (RTFM)
-
-#### Do and Don't 
